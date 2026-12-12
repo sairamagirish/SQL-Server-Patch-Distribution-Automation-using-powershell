@@ -1,0 +1,16 @@
+# Patch binaries
+*.exe
+*.msi
+*.msp
+
+# Generated reports
+Reports/
+*.html
+*.csv
+*.log
+
+# Actual server inventory
+Servers.txt
+
+# PowerShell temporary files
+*.tmp
