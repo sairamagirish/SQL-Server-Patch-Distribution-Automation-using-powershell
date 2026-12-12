@@ -40,13 +40,14 @@ A list of 20 or 50 servers is supported, but the current version does **not** tr
 
 | Requirement | Details |
 
+```
 | Management host   | Windows with **Windows PowerShell 5.1** |
 | Network           | SMB/TCP 445 access to target servers |
 | Remote disk query | WMI/DCOM connectivity and appropriate permissions for `Win32_LogicalDisk` |
 | File permissions  | Read access to the source installer and write access to remote `C$` |
 | Target storage    | More than the configured free-space threshold after accounting for the transfer |
 | Execution account | An authorized account with access to the relevant servers and shares |
-
+```
 
 ## Repository layout
 
@@ -125,7 +126,7 @@ The script also prints a final status summary in the PowerShell console.
 The script uses a conservative threshold: it checks whether the destination has sufficient space for **20 GB remaining + the source file size + a 100 MB buffer** before starting the copy.
 
 For a 500 MB patch, that means the drive needs approximately **20.59 GB** available before copying.
-
+```
 | Free space before copy | Decision for a 500 MB patch |
 
 | 15 GB   | Skip: insufficient space |
@@ -133,7 +134,7 @@ For a 500 MB patch, that means the drive needs approximately **20.59 GB** availa
 | 20.3 GB | Skip: insufficient headroom |
 | 21 GB   | Proceed |
 | 50 GB   | Proceed |
-
+```
 This is a pre-copy check, not a guarantee that free space cannot change during transfer.
 
 ## HTML report
@@ -183,61 +184,8 @@ Test against a small, approved non-production inventory before expanding to prod
 
 **Category:** SQL Server administration · PowerShell automation · Infrastructure operations  
 **Release:** v1.0  
-**Primary use case:** Centralized SQL Server patch **staging and validation** before an approved patching window.
-==========================================================================
-SQL Server Patch Distribution Automation
-Overview
-
-A PowerShell-based automation solution designed to simplify SQL Server patch file distribution across multiple Windows servers.
-
-The script performs prerequisite validations, checks available disk space, creates destination directories, transfers patch files, verifies successful copying, and generates a professional HTML execution report.
-
-This project helps database administrators reduce repetitive manual activities and improve consistency during SQL Server patch preparation.
-
-Key Features
-Multi-Server Support: Reads target server names dynamically from Servers.txt.
-Connectivity Validation: Verifies SMB connectivity over TCP port 445.
-Drive Accessibility: Checks remote administrative-share access.
-Disk-Space Validation: Requires sufficient disk space before copying patch files.
-Automated Directory Creation: Creates the destination folder if it does not exist.
-File Distribution: Copies SQL Server patch executables to remote servers.
-File Verification: Validates copied files by comparing source and destination file sizes.
-Error Handling: Captures individual server failures without stopping the entire batch.
-HTML Reporting: Generates a professional dashboard with execution results.
-Execution Tracking: Records server-level execution duration and overall status.
-
-
-#Technologies-Used:
-Technology	Purpose
-PowerShell 5.1	Automation scripting
-Windows Server	Target infrastructure
-SMB	Remote file transfer
-WMI	Remote disk-space validation
-HTML/CSS	Execution reporting
-CSV/TXT	Server inventory
-
-
-Automation Workflow
-Read the server inventory.
-Validate SMB connectivity.
-Verify destination drive accessibility.
-Check available disk space.
-Create the patch directory.
-Copy the SQL Server patch executable.
-Verify the copied file.
-Capture errors and execution duration.
-Generate the HTML report.
-Prerequisites
-Windows PowerShell 5.1
-Network connectivity to target servers
-SMB access through TCP port 445
-Remote WMI permissions
-Appropriate administrative-share access
-Sufficient destination disk space
-Configuration
-
-Update the following parameters in the script:
-
+**Primary use case:**
+Centralized SQL Server patch **staging and validation** before an approved patching window.
 $ServerList = "C:\SQLAutomation\Servers.txt"
  
 $SourceFile = "C:\SQLAutomation\Patches\SQLServer2022-KBxxxxxxx-x64.exe"
